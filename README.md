@@ -362,7 +362,7 @@ Run the synthetic positive example:
 uv run python tools/reauthorization_record.py \
   --record examples/reauthorization-record/record.json \
   --rerun-result examples/reauthorization-record/rerun-result.json \
-  --now 2026-11-10T12:00:00Z \
+  --now 2026-12-03T12:00:00Z \
   --markdown \
   --fail-on-nonreusable
 ```

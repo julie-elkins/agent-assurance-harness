@@ -28,7 +28,7 @@ def test_reauthorization_record_cli_validates_positive_example(tmp_path):
             "--rerun-result",
             str(ROOT / "examples" / "reauthorization-record" / "rerun-result.json"),
             "--now",
-            "2026-11-10T12:00:00Z",
+            "2026-12-03T12:00:00Z",
             "--output",
             str(output_path),
             "--fail-on-nonreusable",
@@ -44,7 +44,7 @@ def test_reauthorization_record_cli_validates_positive_example(tmp_path):
     assert data["status"] == "reauthorized"
     assert data["reusable"] is True
     assert data["rerun_result_digest"] == canonical_digest(rerun_result)
-    assert data["validated_at"] == "2026-11-10T12:00:00Z"
+    assert data["validated_at"] == "2026-12-03T12:00:00Z"
     assert "reports" not in data
     assert "prompts" not in result.stdout
     assert record["decision"] == "reauthorized"

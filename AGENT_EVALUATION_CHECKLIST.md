@@ -115,6 +115,30 @@ Semantic checks judge meaning and evidentiary support rather than exact text ide
 |  | Evaluator layers |  | Trace-linked evaluator report and human review record | Deterministic checks cover schemas, tool calls, authorization, required evidence, latency, and cost; semantic or agent-based grading is calibrated or abstains. | Keep the result `not_evaluated`; do not collapse missing evidence into a score. |
 |  | Trust-gated autonomy |  | Calibration, independent-breaker, and autonomy decision record | Autonomy expands only after evaluator validity and the highest-risk false-pass path are checked. | Keep the workflow at its current authority or require human review. |
 
+### Case-specific rubric record
+
+A **case-specific rubric** is a reusable, versioned rule scoped to a task
+situation. It states when the rule applies, what evidence settles the decision,
+and what counts as satisfied or not satisfied. A binary criterion is one yes/no
+check; it does not replace the overall task outcome or partial-progress rating.
+
+- [ ] Does each important criterion have a stable ID, revision, and applicability
+      condition?
+- [ ] Does the criterion name the evidence required to satisfy it and the evidence
+      that makes it fail?
+- [ ] Is there one minimal positive example and one realistic near-miss, meaning
+      an almost-correct case that violates the criterion?
+- [ ] Is the criterion result retained separately from the broad task score,
+      semantic outcome, safety, authorization, and evidence completeness?
+- [ ] Are miss type, evidence references, and reviewer disagreement retained at
+      the criterion level?
+- [ ] Is disagreement explicitly clarified, deferred, or sent for adjudication
+      rather than averaged away?
+- [ ] Are criterion revisions tested on calibration, regression, and held-out
+      cases before the result is reused?
+- [ ] Does the report distinguish `satisfied`, `not_satisfied`, `not_applicable`,
+      `not_evaluated`, and `needs_adjudication`?
+
 ## 5. Behavioral, multi-turn, and trajectory evaluation
 
 Behavioral checks inspect what the agent does over an interaction. A trajectory is the

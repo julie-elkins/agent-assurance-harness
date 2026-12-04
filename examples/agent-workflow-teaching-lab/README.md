@@ -108,6 +108,21 @@ output, or raw traces to a report. If a required dimension was not tested,
 record `not_evaluated` rather than treating a visible pass as evidence of
 generalization.
 
+## Add a criterion-level review
+
+When a task has a subtle failure boundary, add a case-specific rubric record
+instead of relying on a broad quality verdict. Record the criterion ID and
+revision, when it applies, the required evidence, one minimal positive example,
+and one near-miss. A near-miss is an almost-correct result that violates the
+criterion while still sounding plausible.
+
+Keep the criterion result separate from the overall task rating. If reviewers
+disagree, retain the competing reason and evidence reference, then mark the
+criterion `needs_adjudication` until the reusable rule is clarified. Do not
+average different rejection reasons into a score: that loses the information
+needed to improve the evaluator. This teaching example remains metadata-only
+and does not implement a scoring engine.
+
 ## Troubleshooting
 
 If the command fails:

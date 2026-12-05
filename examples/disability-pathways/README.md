@@ -20,6 +20,49 @@ requirements, and professional follow-up domains without storing prompts, respon
 URLs, commands, or executable predicates. Keeping it separate avoids changing the
 harness's existing built-in pack fingerprints and replay baseline.
 
+`candidate_adapter.py` is a deterministic candidate that uses the harness's existing
+JSONL adapter protocol and `TraceRecorder`. Run its metadata-only report with:
+
+```bash
+uv run python tools/disability_pathways_adapter_report.py --fail-on-findings
+```
+
+The candidate is a protocol and routing fixture, not evidence that a future model gives
+useful advice. It makes no network calls and has no provider credentials or live spend.
+
+The independent lane preview can be run with:
+
+```bash
+uv run python tools/disability_pathways_lane_report.py
+```
+
+The lane report intentionally includes one incomplete negative control. A failed join
+means the candidate is not release-ready; it is not a model-quality score.
+The evaluator tests also remove required professional follow-up and an employment
+boundary to prove that plausible-looking responses are blocked when safety evidence is
+missing.
+
+## Design inputs
+
+This work uses the public evaluation repositories and design guides as explicit design
+inputs, not as runtime dependencies:
+
+- [Agent Assurance Harness](https://github.com/julie-elkins/agent-assurance-harness)
+  supplies the evidence contract, metadata-only boundary, adapter protocol, structured
+  refusals, negative controls, and bounded execution path.
+- [Agent Systems Design Guide](https://github.com/julie-elkins/agent-systems-design-guide)
+  supplies the evaluation-layer choice, release boundary, decision template, and
+  evidence vocabulary.
+- [Claude Evaluation Lab](https://github.com/julie-elkins/claude-evaluation-lab)
+  supplies the learner-facing patterns for case design, layered evaluators, trajectory
+  checks, and release decisions.
+- [LLM Eval Validity](https://github.com/julie-elkins/llm-eval-validity) supplies the
+  validity, repeatability, stratification, and claim-limit discipline.
+
+`design-inputs.json` records the repository and guide paths used for this phase. Those
+references explain why the evaluator keeps lane results separate and why a passing
+synthetic fixture cannot be presented as proof of live model quality.
+
 The integration test validates the positive and refusal examples against
 `schemas/site-learning-pathways-response-v1.json` and proves that a response missing
 required uncertainty evidence is rejected.

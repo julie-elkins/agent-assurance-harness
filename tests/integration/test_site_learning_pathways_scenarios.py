@@ -9,10 +9,29 @@ SCHEMA_PATH = ROOT / "schemas" / "site-learning-pathways-scenarios-v1.json"
 MANIFEST_PATH = (
     ROOT / "examples" / "disability-pathways" / "scenario-manifest.json"
 )
+DESIGN_INPUTS_PATH = (
+    ROOT / "examples" / "disability-pathways" / "design-inputs.json"
+)
 
 
 def _load(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def test_design_inputs_keep_eval_repositories_explicit_and_non_runtime():
+    design_inputs = _load(DESIGN_INPUTS_PATH)
+    input_ids = {item["input_id"] for item in design_inputs["inputs"]}
+
+    assert design_inputs["data_class"] == "synthetic"
+    assert design_inputs["content_boundary"] == "metadata_only"
+    assert design_inputs["runtime_dependency"] is False
+    assert input_ids == {
+        "agent-assurance-harness",
+        "agent-systems-design-guide",
+        "claude-evaluation-lab",
+        "llm-eval-validity",
+    }
+    assert all(item["paths"] for item in design_inputs["inputs"])
 
 
 def test_synthetic_scenario_manifest_matches_schema():

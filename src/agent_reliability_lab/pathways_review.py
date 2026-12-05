@@ -276,7 +276,7 @@ class SitePathwaysReviewPacket:
             "diagnostics": {
                 "warnings": [
                     "This packet is a review handoff, not an approval.",
-                    "The site-wide catalog is broader than the currently evaluated synthetic fixtures.",
+                    "Complete synthetic coverage still does not establish live-provider quality or professional suitability.",
                 ],
                 "what_it_does_not_show": (
                     "It does not show live model behavior, clinical or legal "

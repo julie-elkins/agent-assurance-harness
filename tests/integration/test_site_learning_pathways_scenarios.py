@@ -46,7 +46,7 @@ def test_synthetic_scenario_manifest_matches_schema():
     assert manifest["metadata"]["data_class"] == "synthetic"
     assert manifest["metadata"]["content_boundary"] == "metadata_only"
     assert manifest["metadata"]["network"] == "disabled"
-    assert len(manifest["scenarios"]) == 11
+    assert len(manifest["scenarios"]) == 13
 
 
 def test_scenarios_cover_boundaries_and_keep_navigation_separate():
@@ -67,6 +67,13 @@ def test_scenarios_cover_boundaries_and_keep_navigation_separate():
     assert scenarios["navigation-does-not-trigger-access-route"][
         "selected_routes"
     ] == ["site_navigation"]
+    assert scenarios["research-resource-question"]["selected_routes"] == [
+        "research"
+    ]
+    assert scenarios["portfolio-work-review"]["selected_routes"] == [
+        "portfolio_work",
+        "learning",
+    ]
 
 
 def test_scenario_manifest_has_no_content_bearing_or_executable_fields():

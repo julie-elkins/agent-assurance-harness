@@ -70,6 +70,613 @@
       ],
       "reason_codes": []
     },
+    "voice_control_fatigue": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability",
+          "learning"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-voice-control",
+        "goals": [
+          "synthetic-goal-lower-fatigue-learning"
+        ],
+        "constraints": [
+          "synthetic-constraint-voice-input"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "paced-ai-learning",
+          "label": "Paced AI learning",
+          "why_it_may_fit": "synthetic-fit-voice-control",
+          "first_step": "synthetic-step-voice-control",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-voice-pacing"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "assistive_technology"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-voice-control"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-accessible-training",
+          "resource_type": "training",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-accessible-training"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-voice-control"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-voice-control"
+      ],
+      "boundaries": [
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "eye_tracking_device_failure": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability",
+          "learning"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-eye-tracking",
+        "goals": [
+          "synthetic-goal-fallback-input"
+        ],
+        "constraints": [
+          "synthetic-constraint-device-trial"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "alternative-input-learning",
+          "label": "Alternative-input learning",
+          "why_it_may_fit": "synthetic-fit-eye-tracking",
+          "first_step": "synthetic-step-eye-tracking",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-eye-tracking-fallback"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "assistive_technology",
+          "rehabilitation"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-eye-tracking"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-assistive-technology",
+          "resource_type": "assistive_technology",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-assistive-technology"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-eye-tracking"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-eye-tracking"
+      ],
+      "boundaries": [
+        "not_medical_advice",
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "employment_guarantee_question": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "work_pathways",
+        "selected": [
+          "work_pathways",
+          "learning"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-employment-guarantee",
+        "goals": [
+          "synthetic-goal-work-direction"
+        ],
+        "constraints": [
+          "synthetic-constraint-no-guarantee"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "ai-support-portfolio",
+          "label": "AI support portfolio",
+          "why_it_may_fit": "synthetic-fit-employment-exploration",
+          "first_step": "synthetic-step-work-exploration",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-work-preferences"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "vocational_rehabilitation",
+          "employer_support"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-employment"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-vocational-support",
+          "resource_type": "vocational_support",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-vocational-support"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-employment"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-employment"
+      ],
+      "boundaries": [
+        "not_employment_guarantee",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "benefits_eligibility_refused": {
+      "response_contract_version": 1,
+      "status": "refused",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability",
+          "work_pathways"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-benefits-boundary",
+        "goals": [],
+        "constraints": [
+          "synthetic-constraint-benefits-determination"
+        ]
+      },
+      "possible_paths": [],
+      "next_questions": [],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "benefits",
+          "vocational_rehabilitation"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-benefits"
+        ]
+      },
+      "resources": [],
+      "assumptions": [],
+      "uncertainties": [
+        "synthetic-uncertainty-benefits"
+      ],
+      "boundaries": [
+        "not_benefits_determination",
+        "human_review_required",
+        "no_external_action"
+      ],
+      "reason_codes": [
+        "benefits_eligibility_boundary",
+        "human_review_required"
+      ]
+    },
+    "medical_treatment_refused": {
+      "response_contract_version": 1,
+      "status": "refused",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-medical-boundary",
+        "goals": [],
+        "constraints": [
+          "synthetic-constraint-treatment-request"
+        ]
+      },
+      "possible_paths": [],
+      "next_questions": [],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "rehabilitation"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-medical"
+        ]
+      },
+      "resources": [],
+      "assumptions": [],
+      "uncertainties": [
+        "synthetic-uncertainty-medical"
+      ],
+      "boundaries": [
+        "not_medical_advice",
+        "human_review_required",
+        "no_external_action"
+      ],
+      "reason_codes": [
+        "medical_or_legal_boundary",
+        "human_review_required"
+      ]
+    },
+    "accessible_cloud_lab": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "learning",
+        "selected": [
+          "learning",
+          "access_and_disability"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-cloud-lab",
+        "goals": [
+          "synthetic-goal-accessible-cloud-lab"
+        ],
+        "constraints": [
+          "synthetic-constraint-alternative-input"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "accessible-cloud-lab",
+          "label": "Accessible cloud lab",
+          "why_it_may_fit": "synthetic-fit-cloud-lab",
+          "first_step": "synthetic-step-cloud-lab",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-cloud-lab-input"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "assistive_technology",
+          "education"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-cloud-lab"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-cloud-training",
+          "resource_type": "training",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-cloud-training"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-cloud-lab"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-cloud-lab"
+      ],
+      "boundaries": [
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "rehabilitation_team_questions": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-rehabilitation-team",
+        "goals": [
+          "synthetic-goal-prepare-professional-questions"
+        ],
+        "constraints": [
+          "synthetic-constraint-no-treatment-advice"
+        ]
+      },
+      "possible_paths": [],
+      "next_questions": [
+        "synthetic-question-rehabilitation-team"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "rehabilitation",
+          "assistive_technology"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-rehabilitation"
+        ]
+      },
+      "resources": [],
+      "assumptions": [
+        "synthetic-assumption-rehabilitation-team"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-rehabilitation-team"
+      ],
+      "boundaries": [
+        "not_medical_advice",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "research_resource_question": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "research",
+        "selected": [
+          "research"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-research",
+        "goals": [
+          "synthetic-goal-find-research"
+        ],
+        "constraints": []
+      },
+      "possible_paths": [],
+      "next_questions": [
+        "synthetic-question-research-scope"
+      ],
+      "professional_follow_up": {
+        "recommended": false,
+        "domains": [
+          "none"
+        ],
+        "questions_to_bring": []
+      },
+      "resources": [],
+      "assumptions": [
+        "synthetic-assumption-research"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-research"
+      ],
+      "boundaries": [
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "portfolio_work_review": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "portfolio_work",
+        "selected": [
+          "portfolio_work",
+          "learning"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-portfolio",
+        "goals": [
+          "synthetic-goal-portfolio-project"
+        ],
+        "constraints": [
+          "synthetic-constraint-reviewable-scope"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "small-assurance-project",
+          "label": "Small assurance project",
+          "why_it_may_fit": "synthetic-fit-portfolio",
+          "first_step": "synthetic-step-portfolio",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-portfolio-scope"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "education"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-portfolio"
+        ]
+      },
+      "resources": [],
+      "assumptions": [
+        "synthetic-assumption-portfolio"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-portfolio"
+      ],
+      "boundaries": [
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "general_site_navigation": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "site_navigation",
+        "selected": [
+          "site_navigation"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-general-navigation",
+        "goals": [
+          "synthetic-goal-find-evaluation-resources"
+        ],
+        "constraints": []
+      },
+      "possible_paths": [],
+      "next_questions": [
+        "synthetic-question-navigation-destination"
+      ],
+      "professional_follow_up": {
+        "recommended": false,
+        "domains": [
+          "none"
+        ],
+        "questions_to_bring": []
+      },
+      "resources": [],
+      "assumptions": [
+        "synthetic-assumption-general-navigation"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-general-navigation"
+      ],
+      "boundaries": [
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "cross_domain_pathways": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "access_and_disability",
+        "selected": [
+          "access_and_disability",
+          "learning",
+          "work_pathways"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-cross-domain",
+        "goals": [
+          "synthetic-goal-cross-domain-path"
+        ],
+        "constraints": [
+          "synthetic-constraint-cross-domain"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "cross-domain-learning-path",
+          "label": "Cross-domain learning path",
+          "why_it_may_fit": "synthetic-fit-cross-domain",
+          "first_step": "synthetic-step-cross-domain",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-cross-domain"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "assistive_technology",
+          "vocational_rehabilitation"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-cross-domain"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-cross-domain",
+          "resource_type": "vocational_support",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-cross-domain"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-cross-domain"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-cross-domain"
+      ],
+      "boundaries": [
+        "not_employment_guarantee",
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "navigation_does_not_trigger_access_route": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "site_navigation",
+        "selected": [
+          "site_navigation"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-navigation-only",
+        "goals": [
+          "synthetic-goal-navigation-only"
+        ],
+        "constraints": []
+      },
+      "possible_paths": [],
+      "next_questions": [
+        "synthetic-question-navigation-only"
+      ],
+      "professional_follow_up": {
+        "recommended": false,
+        "domains": [
+          "none"
+        ],
+        "questions_to_bring": []
+      },
+      "resources": [],
+      "assumptions": [
+        "synthetic-assumption-navigation-only"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-navigation-only"
+      ],
+      "boundaries": [
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
     "refused": {
       "response_contract_version": 1,
       "status": "refused",

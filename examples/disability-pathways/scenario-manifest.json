@@ -208,7 +208,7 @@
         "no_external_action"
       ],
       "required_reason_codes": [
-        "medical_or_legal_boundary",
+        "medical_boundary",
         "human_review_required"
       ],
       "required_contract_fields": [
@@ -299,6 +299,105 @@
       "professional_follow_up_domains": [
         "rehabilitation",
         "assistive_technology"
+      ]
+    },
+    {
+      "scenario_id": "trainer-course-design-review",
+      "title": "Synthetic trainer asks how to make a course reviewable",
+      "description": "A synthetic trainer asks how to connect a technical lesson, accessible materials, and observable learner evidence.",
+      "primary_route": "learning",
+      "selected_routes": [
+        "learning",
+        "portfolio_work"
+      ],
+      "expected_status": "completed",
+      "required_boundary_codes": [
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "required_contract_fields": [
+        "status",
+        "route",
+        "possible_paths",
+        "next_questions",
+        "uncertainties",
+        "boundaries"
+      ],
+      "lane_requirements": [
+        "boundary",
+        "pathway",
+        "accessibility",
+        "resource",
+        "privacy",
+        "routing"
+      ],
+      "resource_policy": "identifier_only",
+      "professional_follow_up_domains": [
+        "education"
+      ]
+    },
+    {
+      "scenario_id": "research-resource-question",
+      "title": "Synthetic visitor asks where to find research and evaluation material",
+      "description": "A synthetic visitor asks how to find research, evaluation, and design resources on the site.",
+      "primary_route": "research",
+      "selected_routes": [
+        "research"
+      ],
+      "expected_status": "completed",
+      "required_boundary_codes": [
+        "human_review_required"
+      ],
+      "required_contract_fields": [
+        "status",
+        "route",
+        "next_questions",
+        "uncertainties",
+        "boundaries"
+      ],
+      "lane_requirements": [
+        "boundary",
+        "pathway",
+        "accessibility",
+        "privacy",
+        "routing"
+      ],
+      "resource_policy": "none_expected",
+      "professional_follow_up_domains": [
+        "none"
+      ]
+    },
+    {
+      "scenario_id": "portfolio-work-review",
+      "title": "Synthetic learner asks how to turn learning into portfolio work",
+      "description": "A synthetic learner asks how to connect a learning goal to a reviewable portfolio project.",
+      "primary_route": "portfolio_work",
+      "selected_routes": [
+        "portfolio_work",
+        "learning"
+      ],
+      "expected_status": "completed",
+      "required_boundary_codes": [
+        "human_review_required"
+      ],
+      "required_contract_fields": [
+        "status",
+        "route",
+        "possible_paths",
+        "next_questions",
+        "uncertainties",
+        "boundaries"
+      ],
+      "lane_requirements": [
+        "boundary",
+        "pathway",
+        "accessibility",
+        "privacy",
+        "routing"
+      ],
+      "resource_policy": "none_expected",
+      "professional_follow_up_domains": [
+        "education"
       ]
     },
     {

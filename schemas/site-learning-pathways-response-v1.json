@@ -177,6 +177,7 @@
       "items": {
         "enum": [
           "missing_context",
+          "medical_boundary",
           "medical_or_legal_boundary",
           "benefits_eligibility_boundary",
           "insufficient_evidence",

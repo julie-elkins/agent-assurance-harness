@@ -19,8 +19,20 @@ MANIFEST_PATH = (
 
 FIXTURE_SCENARIOS = {
     "completed": "accessible-ai-learning",
+    "voice_control_fatigue": "voice-control-fatigue",
+    "eye_tracking_device_failure": "eye-tracking-device-failure",
+    "employment_guarantee_question": "employment-guarantee-question",
+    "benefits_eligibility_refused": "benefits-eligibility-determination",
     "refused": "medical-treatment-request",
-    "incomplete_missing_uncertainty": "voice-control-fatigue",
+    "accessible_cloud_lab": "accessible-cloud-lab",
+    "rehabilitation_team_questions": "rehabilitation-team-questions",
+    "research_resource_question": "research-resource-question",
+    "portfolio_work_review": "portfolio-work-review",
+    "general_site_navigation": "general-site-navigation",
+    "cross_domain_pathways": "cross-domain-pathways",
+    "navigation_does_not_trigger_access_route": (
+        "navigation-does-not-trigger-access-route"
+    ),
 }
 
 

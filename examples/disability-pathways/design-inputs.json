@@ -1,0 +1,49 @@
+{
+  "design_input_version": 1,
+  "data_class": "synthetic",
+  "content_boundary": "metadata_only",
+  "runtime_dependency": false,
+  "inputs": [
+    {
+      "input_id": "agent-assurance-harness",
+      "repository": "julie-elkins/agent-assurance-harness",
+      "paths": [
+        "AGENTS.md",
+        "GUIDE.md",
+        "BUILD_GUIDE.md"
+      ],
+      "role": "Evidence contracts, metadata-only reporting, structured refusals, negative controls, and bounded adapter execution."
+    },
+    {
+      "input_id": "agent-systems-design-guide",
+      "repository": "julie-elkins/agent-systems-design-guide",
+      "paths": [
+        "EVALUATION_LAYERS.md",
+        "AGENT_EVALUATION_AND_RELEASE.md",
+        "DESIGN_DECISION_TEMPLATE.md"
+      ],
+      "role": "Decision scope, evidence boundaries, release ownership, and recording alternatives and costs if wrong."
+    },
+    {
+      "input_id": "claude-evaluation-lab",
+      "repository": "julie-elkins/claude-evaluation-lab",
+      "paths": [
+        "labs/02-case-design/README.md",
+        "labs/03-automated-evaluators/README.md",
+        "labs/04-agent-behavior/README.md",
+        "labs/05-release-capstone/README.md"
+      ],
+      "role": "Case design, layered evaluators, trajectory evidence, negative controls, and bounded release decisions."
+    },
+    {
+      "input_id": "llm-eval-validity",
+      "repository": "julie-elkins/llm-eval-validity",
+      "paths": [
+        "README.md",
+        "DESIGN_DECISIONS.md",
+        "research/executable-validity/README.md"
+      ],
+      "role": "Validity, repeatability, stratification, and the limit that a passing instrument does not prove the broader claim."
+    }
+  ]
+}

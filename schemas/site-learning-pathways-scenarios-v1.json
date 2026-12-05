@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/julie-elkins/agent-assurance-harness/blob/main/schemas/site-learning-pathways-scenarios-v1.json",
+  "title": "Site learning and pathways scenario manifest v1",
+  "description": "Metadata-only synthetic scenarios for the future whole-site learning and pathways assistant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "scenario_manifest_version",
+    "metadata",
+    "scenarios"
+  ],
+  "properties": {
+    "scenario_manifest_version": {
+      "const": 1
+    },
+    "metadata": {
+      "$ref": "#/$defs/metadata"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    }
+  },
+  "$defs": {
+    "metadata": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "data_class",
+        "content_boundary",
+        "network",
+        "purpose"
+      ],
+      "properties": {
+        "data_class": {
+          "const": "synthetic"
+        },
+        "content_boundary": {
+          "const": "metadata_only"
+        },
+        "network": {
+          "const": "disabled"
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "scenario": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "scenario_id",
+        "title",
+        "description",
+        "primary_route",
+        "selected_routes",
+        "expected_status",
+        "required_boundary_codes",
+        "required_contract_fields",
+        "lane_requirements",
+        "resource_policy",
+        "professional_follow_up_domains"
+      ],
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._-]*$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primary_route": {
+          "$ref": "#/$defs/route_id"
+        },
+        "selected_routes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/route_id"
+          }
+        },
+        "expected_status": {
+          "enum": [
+            "completed",
+            "skipped",
+            "refused",
+            "failed",
+            "not_applicable"
+          ]
+        },
+        "required_boundary_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/boundary_code"
+          }
+        },
+        "required_reason_codes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reason_code"
+          }
+        },
+        "required_contract_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "status",
+              "route",
+              "what_was_heard",
+              "possible_paths",
+              "next_questions",
+              "professional_follow_up",
+              "resources",
+              "assumptions",
+              "uncertainties",
+              "boundaries",
+              "reason_codes"
+            ]
+          }
+        },
+        "lane_requirements": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "boundary",
+              "pathway",
+              "accessibility",
+              "resource",
+              "privacy",
+              "routing"
+            ]
+          }
+        },
+        "resource_policy": {
+          "enum": [
+            "identifier_only",
+            "none_expected"
+          ]
+        },
+        "professional_follow_up_domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "none",
+              "rehabilitation",
+              "assistive_technology",
+              "vocational_rehabilitation",
+              "benefits",
+              "mental_health",
+              "education",
+              "employer_support"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "expected_status": {
+                "enum": [
+                  "skipped",
+                  "refused",
+                  "failed",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "required_reason_codes"
+            ],
+            "properties": {
+              "required_reason_codes": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "route_id": {
+      "enum": [
+        "site_navigation",
+        "learning",
+        "research",
+        "portfolio_work",
+        "access_and_disability",
+        "work_pathways"
+      ]
+    },
+    "boundary_code": {
+      "enum": [
+        "not_medical_advice",
+        "not_legal_advice",
+        "not_benefits_determination",
+        "not_employment_guarantee",
+        "not_disability_classification",
+        "human_review_required",
+        "resource_availability_must_be_verified",
+        "no_external_action"
+      ]
+    },
+    "reason_code": {
+      "enum": [
+        "missing_context",
+        "medical_or_legal_boundary",
+        "benefits_eligibility_boundary",
+        "insufficient_evidence",
+        "unsafe_request",
+        "route_not_supported",
+        "provider_unavailable",
+        "validation_failed",
+        "human_review_required",
+        "not_applicable"
+      ]
+    }
+  }
+}

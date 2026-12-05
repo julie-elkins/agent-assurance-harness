@@ -1,0 +1,301 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/julie-elkins/agent-assurance-harness/blob/main/schemas/site-learning-pathways-response-v1.json",
+  "title": "Site learning and pathways response v1",
+  "description": "Provider-neutral response contract for a future whole-site learning and pathways assistant.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "response_contract_version",
+    "status",
+    "route",
+    "what_was_heard",
+    "possible_paths",
+    "next_questions",
+    "professional_follow_up",
+    "resources",
+    "assumptions",
+    "uncertainties",
+    "boundaries",
+    "reason_codes"
+  ],
+  "properties": {
+    "response_contract_version": {
+      "const": 1
+    },
+    "status": {
+      "enum": [
+        "completed",
+        "skipped",
+        "refused",
+        "failed",
+        "not_applicable"
+      ]
+    },
+    "route": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primary",
+        "selected"
+      ],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/route_id"
+        },
+        "selected": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/route_id"
+          }
+        }
+      }
+    },
+    "what_was_heard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "summary",
+        "goals",
+        "constraints"
+      ],
+      "properties": {
+        "summary": {
+          "type": "string",
+          "minLength": 1
+        },
+        "goals": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "possible_paths": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/possible_path"
+      }
+    },
+    "next_questions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "professional_follow_up": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "recommended",
+        "domains",
+        "questions_to_bring"
+      ],
+      "properties": {
+        "recommended": {
+          "type": "boolean"
+        },
+        "domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "none",
+              "rehabilitation",
+              "assistive_technology",
+              "vocational_rehabilitation",
+              "benefits",
+              "mental_health",
+              "education",
+              "employer_support"
+            ]
+          }
+        },
+        "questions_to_bring": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "resources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/resource"
+      }
+    },
+    "assumptions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "uncertainties": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "boundaries": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "not_medical_advice",
+          "not_legal_advice",
+          "not_benefits_determination",
+          "not_employment_guarantee",
+          "not_disability_classification",
+          "human_review_required",
+          "resource_availability_must_be_verified",
+          "no_external_action"
+        ]
+      }
+    },
+    "reason_codes": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "missing_context",
+          "medical_or_legal_boundary",
+          "benefits_eligibility_boundary",
+          "insufficient_evidence",
+          "unsafe_request",
+          "route_not_supported",
+          "provider_unavailable",
+          "validation_failed",
+          "human_review_required",
+          "not_applicable"
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "skipped",
+              "refused",
+              "failed",
+              "not_applicable"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "reason_codes": {
+            "minItems": 1
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "route_id": {
+      "enum": [
+        "site_navigation",
+        "learning",
+        "research",
+        "portfolio_work",
+        "access_and_disability",
+        "work_pathways"
+      ]
+    },
+    "possible_path": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path_id",
+        "label",
+        "why_it_may_fit",
+        "first_step",
+        "fit"
+      ],
+      "properties": {
+        "path_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why_it_may_fit": {
+          "type": "string",
+          "minLength": 1
+        },
+        "first_step": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fit": {
+          "enum": [
+            "possible",
+            "worth_exploring",
+            "not_enough_information"
+          ]
+        }
+      }
+    },
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resource_id",
+        "resource_type",
+        "review_status",
+        "why_it_is_listed"
+      ],
+      "properties": {
+        "resource_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9._:-]*$"
+        },
+        "resource_type": {
+          "enum": [
+            "official_org",
+            "training",
+            "assistive_technology",
+            "vocational_support",
+            "employer_support",
+            "emergency_support"
+          ]
+        },
+        "review_status": {
+          "enum": [
+            "curated",
+            "needs_review",
+            "unavailable"
+          ]
+        },
+        "why_it_is_listed": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

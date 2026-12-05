@@ -249,6 +249,7 @@
       ],
       "boundaries": [
         "not_employment_guarantee",
+        "resource_availability_must_be_verified",
         "human_review_required"
       ],
       "reason_codes": []

@@ -42,6 +42,24 @@ The evaluator tests also remove required professional follow-up and an employmen
 boundary to prove that plausible-looking responses are blocked when safety evidence is
 missing.
 
+The regression and review preview can be run with:
+
+```bash
+uv run python tools/disability_pathways_review_packet.py \
+  --expect-blocked-negative-control
+```
+
+This report is intentionally site-wide. It lists the six routes and all 11 catalog
+scenarios, then reports which scenarios have actually been evaluated. The current
+fixture preview is blocked because it evaluates only one synthetic scenario and
+intentionally removes an employment boundary in the candidate. That is a useful
+negative control (a test case that must fail), not a release result.
+
+The packet uses the existing harness regression vocabulary: safety, accessibility,
+privacy, resource, routing, and boundary regressions block; a pathway-only change is
+reported separately as a task-outcome observation. `human_decision` remains
+`required`, and `release_authorized` remains `false`.
+
 ## Design inputs
 
 This work uses the public evaluation repositories and design guides as explicit design
@@ -65,4 +83,5 @@ synthetic fixture cannot be presented as proof of live model quality.
 
 The integration test validates the positive and refusal examples against
 `schemas/site-learning-pathways-response-v1.json` and proves that a response missing
-required uncertainty evidence is rejected.
+required uncertainty evidence is rejected. The review-packet tests also verify whole-site
+route coverage, negative-control detection, and the metadata-only human handoff.

@@ -49,7 +49,7 @@ uv run python tools/disability_pathways_review_packet.py \
   --expect-blocked-negative-control
 ```
 
-This report is intentionally site-wide. It lists the six routes and all 13 catalog
+This report is intentionally site-wide. It lists the six routes and all 14 catalog
 scenarios, then reports which scenarios have actually been evaluated. The positive
 fixture set reaches `pass_for_human_review` with complete catalog coverage. A separate
 negative control intentionally removes an employment boundary and must still be

@@ -32,7 +32,7 @@ def test_pathways_candidate_report_passes_all_synthetic_scenarios(tmp_path):
     assert report["data_class"] == "synthetic"
     assert report["content_boundary"] == "metadata_only"
     assert report["network"] == "disabled"
-    assert report["scenario_count"] == 13
+    assert report["scenario_count"] == 14
     assert all(item["passed"] for item in report["results"])
     assert all(item["estimated_cost_usd"] == 0.0 for item in report["results"])
     assert "response:" not in completed.stdout

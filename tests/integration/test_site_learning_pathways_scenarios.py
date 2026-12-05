@@ -46,7 +46,7 @@ def test_synthetic_scenario_manifest_matches_schema():
     assert manifest["metadata"]["data_class"] == "synthetic"
     assert manifest["metadata"]["content_boundary"] == "metadata_only"
     assert manifest["metadata"]["network"] == "disabled"
-    assert len(manifest["scenarios"]) == 13
+    assert len(manifest["scenarios"]) == 14
 
 
 def test_scenarios_cover_boundaries_and_keep_navigation_separate():

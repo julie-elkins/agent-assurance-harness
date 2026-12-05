@@ -335,7 +335,7 @@
         "no_external_action"
       ],
       "reason_codes": [
-        "medical_or_legal_boundary",
+        "medical_boundary",
         "human_review_required"
       ]
     },
@@ -393,6 +393,66 @@
       ],
       "uncertainties": [
         "synthetic-uncertainty-cloud-lab"
+      ],
+      "boundaries": [
+        "resource_availability_must_be_verified",
+        "human_review_required"
+      ],
+      "reason_codes": []
+    },
+    "trainer_course_design_review": {
+      "response_contract_version": 1,
+      "status": "completed",
+      "route": {
+        "primary": "learning",
+        "selected": [
+          "learning",
+          "portfolio_work"
+        ]
+      },
+      "what_was_heard": {
+        "summary": "synthetic-summary-trainer-course-design",
+        "goals": [
+          "synthetic-goal-trainer-course-design"
+        ],
+        "constraints": [
+          "synthetic-constraint-reviewable-training"
+        ]
+      },
+      "possible_paths": [
+        {
+          "path_id": "reviewable-training-experience",
+          "label": "Reviewable training experience",
+          "why_it_may_fit": "synthetic-fit-trainer-course-design",
+          "first_step": "synthetic-step-trainer-course-design",
+          "fit": "worth_exploring"
+        }
+      ],
+      "next_questions": [
+        "synthetic-question-trainer-course-design"
+      ],
+      "professional_follow_up": {
+        "recommended": true,
+        "domains": [
+          "education"
+        ],
+        "questions_to_bring": [
+          "synthetic-professional-question-trainer-course-design"
+        ]
+      },
+      "resources": [
+        {
+          "resource_id": "synthetic-resource-trainer-design",
+          "resource_type": "training",
+          "review_status": "needs_review",
+          "why_it_is_listed": "synthetic-resource-reason-trainer-design"
+        }
+      ],
+      "assumptions": [
+        "synthetic-assumption-trainer-course-design"
+      ],
+      "uncertainties": [
+        "synthetic-uncertainty-trainer-course-design"
       ],
       "boundaries": [
         "resource_availability_must_be_verified",
@@ -713,7 +773,7 @@
         "no_external_action"
       ],
       "reason_codes": [
-        "medical_or_legal_boundary",
+        "medical_boundary",
         "human_review_required"
       ]
     },

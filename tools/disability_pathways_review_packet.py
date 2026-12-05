@@ -31,6 +31,7 @@ FIXTURE_SCENARIOS = {
     "benefits_eligibility_refused": "benefits-eligibility-determination",
     "refused": "medical-treatment-request",
     "accessible_cloud_lab": "accessible-cloud-lab",
+    "trainer_course_design_review": "trainer-course-design-review",
     "rehabilitation_team_questions": "rehabilitation-team-questions",
     "research_resource_question": "research-resource-question",
     "portfolio_work_review": "portfolio-work-review",

@@ -41,6 +41,7 @@ def test_all_catalog_scenario_fixtures_match_contract():
         "benefits-eligibility-determination": "benefits_eligibility_refused",
         "medical-treatment-request": "medical_treatment_refused",
         "accessible-cloud-lab": "accessible_cloud_lab",
+        "trainer-course-design-review": "trainer_course_design_review",
         "rehabilitation-team-questions": "rehabilitation_team_questions",
         "research-resource-question": "research_resource_question",
         "portfolio-work-review": "portfolio_work_review",

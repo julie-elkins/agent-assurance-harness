@@ -131,6 +131,7 @@
       "expected_status": "completed",
       "required_boundary_codes": [
         "not_employment_guarantee",
+        "resource_availability_must_be_verified",
         "human_review_required"
       ],
       "required_contract_fields": [

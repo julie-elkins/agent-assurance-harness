@@ -25,9 +25,10 @@ documented declarative fields; do not add executable predicates, dynamic imports
 implicit file discovery.
 
 The public technical-content reference path may refresh only the fixed official AWS,
-Anthropic, and OpenAI documentation roots when a caller explicitly invokes its refresh
-tool. It must follow redirects only to an allow-listed official host, enforce timeout and
-response-size ceilings, hash response bytes, discard the body, and emit metadata only.
+Anthropic, OpenAI, and Stripe documentation roots when a caller explicitly invokes its
+refresh tool. It must follow redirects only to an allow-listed official host, enforce
+timeout and response-size ceilings, hash response bytes, discard the body, and emit
+metadata only.
 CI must use synthetic source fixtures rather than a live network request.
 
 ## Reliability contract

@@ -17,7 +17,7 @@ from urllib.parse import urlparse
 from urllib.request import Request, urlopen
 
 
-PUBLIC_SOURCE_REFRESH_VERSION = 2
+PUBLIC_SOURCE_REFRESH_VERSION = 3
 DEFAULT_TIMEOUT_SECONDS = 10.0
 DEFAULT_MAX_BYTES = 2_000_000
 OFFICIAL_DOCUMENTATION_HOSTS = frozenset(
@@ -29,6 +29,7 @@ OFFICIAL_DOCUMENTATION_HOSTS = frozenset(
         "platform.claude.com",
         "developers.openai.com",
         "platform.openai.com",
+        "docs.stripe.com",
     }
 )
 
@@ -65,6 +66,11 @@ PUBLIC_SOURCE_SPECS = (
         source_id="openai-official-docs",
         authority="openai-official",
         source_url="https://developers.openai.com/",
+    ),
+    PublicSourceSpec(
+        source_id="stripe-official-docs",
+        authority="stripe-official",
+        source_url="https://docs.stripe.com/",
     ),
 )
 

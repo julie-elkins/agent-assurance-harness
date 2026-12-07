@@ -668,11 +668,11 @@ uv run python tools/refresh_public_sources.py \
   --fail-on-findings
 ```
 
-It reads only the fixed official AWS, Anthropic, and OpenAI documentation roots, follows
-redirects only when the final host remains on the official allow-list, hashes the response,
-and discards the body. CI uses synthetic fixtures instead of network calls so source
-changes cannot make a pull request nondeterministic. A source refresh is metadata evidence,
-not proof that the documentation is correct or that a lesson teaches effectively.
+It reads only the fixed official AWS, Anthropic, OpenAI, and Stripe documentation roots,
+follows redirects only when the final host remains on the official allow-list, hashes the
+response, and discards the body. CI uses synthetic fixtures instead of network calls so
+source changes cannot make a pull request nondeterministic. A source refresh is metadata
+evidence, not proof that the documentation is correct or that a lesson teaches effectively.
 
 ## Make efficiency enforceable
 

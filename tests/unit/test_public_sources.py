@@ -42,6 +42,7 @@ def test_refresh_hashes_real_source_bytes_but_emits_metadata_only():
     assert all(record.content_digest.startswith("sha256:") for record in report.records)
     assert all(record.byte_count > 0 for record in report.records)
     assert "body" not in report.to_dict()
+    assert report.records[-1].source_id == "stripe-official-docs"
 
 
 def test_refresh_refuses_redirect_to_non_official_host():

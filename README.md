@@ -142,6 +142,21 @@ trace is usually more useful as local diagnostic evidence or a bounded
 regression case than as a training example. Public fixtures remain synthetic,
 redacted, identifier-only, or metadata-only.
 
+## 🔎 Search before authoring
+
+A **searchable authoring corpus** is a private or approved repository of
+previous lessons, labs, examples, rubrics, diagrams, source records, and
+trainer notes. Before adding a new teaching lab or enablement asset, search the
+[Course Authoring Corpus](https://github.com/julie-elkins/course-authoring-corpus)
+if you have approved access, then search the approved organization repository
+or learning-content library.
+
+Reuse only material cleared for the intended audience. Record the source,
+owner, revision, license, and changes, then re-check technical accuracy,
+synthetic-data boundaries, learner fit, and accessibility. Do not copy private
+learner records, unpublished exam content, credentials, private prompts, or
+confidential material into this public repository.
+
 For the shortest outside-reviewer path, use the [Showcase](SHOWCASE.md). It runs an
 offline synthetic assurance demo and documents the optional metadata-only demonstration
 against a local checkout of the public

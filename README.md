@@ -8,6 +8,11 @@ contracts: observable facts that must exist before a result can act, abstain, or
 success honestly. The public path is synthetic, offline, provider-neutral, and
 metadata-only.
 
+For a compact record of a control experiment, use the
+[research note template](docs/templates/research-note-template.md). It keeps
+the assurance question, baseline, controls, result, failure cause, and claim
+boundary separate from raw prompts and traces.
+
 ## Start here
 
 The [ESAC-Bench Recovery Track](https://github.com/julie-elkins/esac-bench/blob/main/docs/benchmark-spec.md#recovery-track)

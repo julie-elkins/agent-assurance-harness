@@ -89,6 +89,18 @@ official-source changes and explicitly queued social leads. It produces a
 metadata-only review queue; it does not scrape a private LinkedIn feed, edit
 course content, or authorize publication.
 
+The [Release-to-Learning Radar](docs/RELEASE_TO_LEARNING.md) is the thin
+follow-on adapter for turning that queue into a reviewable learning-work queue.
+It preserves `review_required` and `not_evaluated`, keeps social posts at the
+`lead` evidence tier, and stops at the human checkpoint before any content
+change or publication.
+
+The radar composes with [Driftwood](https://github.com/julie-elkins/driftwood):
+the radar identifies a possible source or learning-content change, while
+Driftwood evaluates whether the related documentation still matches the
+implementation. They remain separate repositories and meet at the human review
+checkpoint.
+
 The [teaching and adoption evidence guide](docs/TEACHING_AND_ADOPTION_EVIDENCE.md)
 connects the harness's synthetic controls to audience calibration,
 demonstration-first instruction, failure-driven labs, instructor calibration,

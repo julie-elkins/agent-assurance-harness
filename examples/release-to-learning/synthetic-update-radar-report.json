@@ -1,0 +1,68 @@
+{
+  "update_radar_version": 1,
+  "decision": "review_required",
+  "sources": [
+    {
+      "source_id": "aws-official-docs",
+      "authority": "AWS",
+      "source_type": "official-documentation",
+      "trust_tier": "confirmed",
+      "targets": [
+        "aws-ai-course"
+      ],
+      "state": "review_required"
+    },
+    {
+      "source_id": "anthropic-official-docs",
+      "authority": "Anthropic",
+      "source_type": "official-documentation",
+      "trust_tier": "confirmed",
+      "targets": [
+        "agent-evaluation-guide"
+      ],
+      "state": "not_evaluated"
+    }
+  ],
+  "inbox": [
+    {
+      "item_id": "linkedin-lead-001",
+      "label": "A social post points toward an evaluation update",
+      "scope": [
+        "agent-evaluation-guide"
+      ],
+      "trust_tier": "lead",
+      "state": "review_required"
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "source:aws-official-docs",
+      "kind": "official_source_review",
+      "source_id": "aws-official-docs",
+      "state": "review_required",
+      "action": "human_review_source_and_affected_claims"
+    },
+    {
+      "finding_id": "source:anthropic-official-docs",
+      "kind": "official_source_review",
+      "source_id": "anthropic-official-docs",
+      "state": "not_evaluated",
+      "action": "human_review_source_and_affected_claims"
+    },
+    {
+      "finding_id": "inbox:linkedin-lead-001",
+      "kind": "queued_social_lead",
+      "item_id": "linkedin-lead-001",
+      "state": "review_required",
+      "scope": [
+        "agent-evaluation-guide"
+      ],
+      "action": "verify_against_authoritative_source"
+    }
+  ],
+  "diagnostics": {
+    "source_bodies_stored": false,
+    "linkedin_feed_scraped": false,
+    "publication_authorized": false
+  }
+}

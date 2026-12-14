@@ -247,6 +247,9 @@ system and learning how to validate the evaluation itself.
   to connect data, access, telemetry, evaluation, authorization, and incident recovery.
 - **Part 2:** Run the [Agent Workflow Teaching Lab](examples/agent-workflow-teaching-lab/README.md)
   to catch a transport-success result whose task outcome is still unsafe.
+- **Field lab:** Run the [Agent Reliability Field Lab](examples/agent-reliability-field-lab/README.md)
+  to keep control permission, task outcome, evidence status, and final decision
+  separate across five synthetic cases.
 - **Part 3:** Continue to [LLM Eval Validity](https://github.com/julie-elkins/llm-eval-validity)
   to test whether the measurement itself supports a decision.
 

@@ -126,6 +126,11 @@ unrelated repositories:
 The [Agent Systems Design Guide](https://github.com/julie-elkins/agent-systems-design-guide)
 provides the design vocabulary and decision boundaries used across the path.
 
+The [control and evaluation boundaries](docs/CONTROL_AND_EVALUATION_BOUNDARIES.md)
+document keeps permission or policy results separate from task outcome, evidence
+quality, recovery, and final decision validity. Use it when adding a new
+control, receipt field, negative control, or release gate.
+
 ### Check trajectory evidence conformance
 
 The [ATIF evidence-conformance lane](docs/ATIF_EVIDENCE_CONFORMANCE.md) checks the

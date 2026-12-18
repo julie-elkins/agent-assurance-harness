@@ -77,6 +77,20 @@ mutability, and the human decision record.
 **Do not infer:** a passing synthetic gate, public incident report, or model score
 proves that a live harness is trustworthy in every environment.
 
+## Task scorecards and judge calibration
+
+Use a task-specific scorecard when an aggregate score could hide a high-risk
+failure. The scorecard keeps task outcome, evidence completeness, authorization,
+refusal or escalation, cost, latency, and a declared bounded workload slice
+separate. A bounded workload slice is a controlled number of simultaneous tasks;
+it is not proof of production capacity.
+
+An **LLM judge** is one model grading another model's output. Before using that
+score for a consequential decision, record the judge's calibration against
+independently reviewed human labels, including disagreement and adjudication
+state. See [Task scorecards and judge calibration](docs/TASK_SCORECARDS_AND_JUDGE_CALIBRATION.md)
+and [Reconstructable decision records](docs/RECONSTRUCTABLE_DECISION_RECORD.md).
+
 ## Shadow execution
 
 Shadow execution is a pre-effect rehearsal: the harness compares an agent's

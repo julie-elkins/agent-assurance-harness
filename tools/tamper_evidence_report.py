@@ -225,8 +225,13 @@ def main(argv: list[str] | None = None) -> int:
 
     encoded = json.dumps(report, indent=2, sort_keys=True) + "\n"
     if args.output is not None:
-        args.output.write_text(encoded, encoding="utf-8")
-    print(_markdown(report) if args.markdown else encoded, end="")
+        output_text = _markdown(report) if args.markdown else encoded
+        args.output.write_text(output_text, encoding="utf-8")
+    status = "CLEAN" if report["clean"] else "FINDINGS"
+    print(
+        "Protected-boundary tamper evidence: "
+        f"{status}; {len(report['findings'])} finding(s)."
+    )
     return 1 if args.fail_on_findings and not report["clean"] else 0
 
 

@@ -118,6 +118,17 @@ from .run_manifest import (
     RunManifestValidationError,
     evaluate_reauthorization,
 )
+from .decision_record import (
+    AUTHORIZATION_STATUSES,
+    DECISION_RECORD_VERSION,
+    DECISION_STATUSES,
+    DecisionRecordValidationError,
+    HumanReviewReceipt,
+    LoadSlice,
+    ReconstructableDecisionRecord,
+    SourceReceipt,
+    ToolCallReceipt,
+)
 from .change_impact import (
     CHANGE_IMPACT_VERSION,
     IMPACT_BLOCKED,

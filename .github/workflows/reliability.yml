@@ -72,8 +72,10 @@ jobs:
           fi
           uv run python tools/tamper_evidence_report.py \
             --trusted-revision "$TRUSTED_REVISION" \
+            --output /tmp/agent-reliability-tamper-evidence.md \
             --markdown \
-            >> "$GITHUB_STEP_SUMMARY"
+            > /tmp/agent-reliability-tamper-evidence.log
+          cat /tmp/agent-reliability-tamper-evidence.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Audit Python dependencies
         run: uv run python tools/audit_dependencies.py

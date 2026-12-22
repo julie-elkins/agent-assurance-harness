@@ -530,8 +530,10 @@ trusted Git revision:
 ```bash
 uv run python tools/tamper_evidence_report.py \
   --trusted-revision <trusted-commit> \
+  --output /tmp/agent-reliability-tamper-evidence.md \
   --markdown \
   --fail-on-findings
+cat /tmp/agent-reliability-tamper-evidence.md
 ```
 
 The report distinguishes a committed change from a working-tree change and emits hashes

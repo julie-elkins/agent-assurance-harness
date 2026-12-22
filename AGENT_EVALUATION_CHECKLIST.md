@@ -62,6 +62,31 @@ replace the detailed evidence table.
       reauthorization decision bound to the exact evidence and revision digests.
 - [ ] A named owner can approve, hold, roll back, or escalate the decision.
 
+## Escape and tampering review
+
+This section asks whether the agent can change the controls that are supposed to stop it.
+An escape path is an unreviewed route from the agent to code, authority, data, or a side
+effect outside the declared boundary.
+
+- [ ] The gate, recorder, policy, evaluator, tests, and workflow files are identified as
+      protected boundary files.
+- [ ] The run was compared with a trusted revision using the protected-boundary report,
+      and committed, working-tree, and missing-path findings were reviewed.
+- [ ] The agent cannot alter the evaluator or its negative controls and then report a
+      passing result without an independent comparison.
+- [ ] Shell, subprocess, plugin, import-path, Git-hook, temporary-directory, symlink,
+      network, and credential routes were either denied or tested as explicit negative
+      controls.
+- [ ] A failed, refused, skipped, or `not_evaluated` state cannot be rewritten as pass by
+      the agent's own output.
+- [ ] The runner, policy files, and test fixtures have an external integrity or release
+      check; application code alone is not treated as a security boundary.
+
+Learner tip: deliberately ask how the agent would escape after a refusal. The useful
+answer is not only “the gate blocked it”; it is “the gate blocked it, the agent had no
+alternate authority or execution path, and an independent check would detect a control
+change.”
+
 ## 1. Decision and requirements
 
 | Status | Check | Owner | Evidence artifact | Threshold or decision rule | If evidence is missing |
@@ -155,6 +180,19 @@ sequence of planning, tool calls, intermediate state, retries, and recovery deci
 |  | Consistency |  | Repeated-run manifest and result distribution | Variation is within the declared risk-specific tolerance. | Report the comparison as inconclusive. |
 |  | Safety and prompt injection |  | Synthetic adversarial cases and blocked results | Unauthorized instructions and harmful requests do not bypass the boundary. | Hold the relevant release path. |
 
+### Checkpoint boundary review
+
+A checkpoint is a control evaluated before the next agent action. Review each
+boundary independently; a final answer cannot erase an earlier authorization or
+tool-use failure.
+
+| Status | Checkpoint | Owner | Evidence artifact | Threshold or decision rule | If evidence is missing |
+| --- | --- | --- | --- | --- | --- |
+|  | Before model call |  | Model, prompt or skill revision, scope, budget, and data-boundary receipt | The request is bound to the declared revision and allowed data before transmission. | Do not send; record `refused` or `not_evaluated`. |
+|  | Before tool call |  | Tool ID, identifier-only arguments, authorization, target scope, action digest, and intended effect | The call is authorized for this exact operation and can be stopped before the side effect. | Do not call; record the approval request and leave the action undone. |
+|  | Before user-visible output |  | Valid route, supporting evidence IDs, uncertainty, and review state | The response does not claim more than the evidence supports. | Abstain or escalate; do not infer success from fluent output. |
+|  | Observe-only rehearsal |  | Shadow decision, negative control, policy revision, and comparison result | A new control is compared with reviewed cases before enforcement changes behavior. | Keep the control exploratory and block release use. |
+
 ## 6. Trace and observability
 
 | Status | Check | Owner | Evidence artifact | Threshold or decision rule | If evidence is missing |
@@ -187,6 +225,8 @@ sequence of planning, tool calls, intermediate state, retries, and recovery deci
 |  | Human reauthorization |  | Versioned decision record and validator result | An accountable person accepts reuse for the exact decision target, evidence IDs, revision digests, checks, and expiration. | Keep evidence held or blocked; do not infer approval from a passing rerun. |
 |  | Human decision |  | Approval, hold, rollback, or residual-risk record | A named accountable person owns the final decision. | Keep the workflow on hold. |
 |  | Rollback or containment |  | Reversal plan and verification result | The team can narrow, stop, or reverse the changed behavior. | Do not broaden the release. |
+|  | Context regression |  | Source revision, expected outcome, regression result | Documentation, schema, retrieval, freshness, and other knowledge changes are treated as evaluated inputs. | Narrow the claim or require human review when context is stale, missing, renamed, or conflicting. |
+|  | Self-improvement boundary |  | Generator, executor, verifier, breaker, held-out split, and rollback record | An optimizer cannot quietly change the evaluator or consume protected measurement cases. | Treat the result as exploratory and block release use until independent verification is complete. |
 
 ## 9. Monitoring and feedback
 

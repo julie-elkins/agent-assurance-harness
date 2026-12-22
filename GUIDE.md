@@ -116,6 +116,32 @@ This is not an operating-system sandbox. It does not prove rollback, tool
 reversibility, or production safety; those require separate security and
 delivery-path controls.
 
+## Checkpoint controls for agent actions
+
+A checkpoint is a control evaluated at a specific boundary in the workflow,
+before the next action becomes harder to reverse. For an agent with tools, keep
+the boundaries separate:
+
+| Boundary | Minimum evidence before continuing | If approval or evidence is unavailable |
+| --- | --- | --- |
+| Before a model call | The model, prompt or skill revision, task scope, budget, and allowed data boundary are bound to the run. | Do not send the request; record a bounded refusal or unavailable result. |
+| Before a tool call | The tool, identifier-only arguments, authorization, target scope, and intended effect are bound to the same operation. | Do not call the tool; record the approval request and leave the action undone. |
+| Before user-visible output | The claim is supported by the approved evidence, the response route is valid, and unresolved uncertainty or human review is visible. | Abstain or escalate; do not turn missing evidence into a confident answer. |
+
+For a new control, use shadow or observe-only mode first. That means the
+control evaluates the action and records what it would block without allowing
+the new rule to change the workflow yet. Compare the recorded decisions with
+reviewed cases, then make enforcement a separate change. The receipt should
+retain only the operation identifier, action digest, policy or harness
+revision, checkpoint, decision, reason code, and outcome. It should not retain
+prompts, raw tool arguments, provider output, or credentials.
+
+This pattern protects both the agent and the portfolio's public demonstrations:
+the page can show where a control would act without granting a browser visitor
+authority to perform the underlying operation. A passing checkpoint proves that
+the declared evidence was observed at that boundary; it does not prove that a
+live provider, host, or downstream service is safe.
+
 ### Provider shadow reauthorization
 
 The provider integration runs the same synthetic action contract through
@@ -489,6 +515,51 @@ Phases 43–47 add security controls around the repository that ships the harnes
 CI also uses `uv sync --locked`, so a stale lockfile fails instead of changing the
 environment during the run. The repository still requires administrator settings for
 Dependabot security updates and non-provider secret scanning.
+
+## Escape and tampering risk
+
+The harness is designed to stop unsafe behavior on the guarded path. It is not an
+operating-system sandbox, which is an external restriction that prevents a process from
+reading, writing, networking, or spawning beyond its assigned scope. A determined agent
+that can change the gate, recorder, policy, tests, environment, or subprocess command can
+try to move the action outside the boundary.
+
+Use the protected-boundary report to identify which boundary files changed compared with a
+trusted Git revision:
+
+```bash
+uv run python tools/tamper_evidence_report.py \
+  --trusted-revision <trusted-commit> \
+  --markdown \
+  --fail-on-findings
+```
+
+The report distinguishes a committed change from a working-tree change and emits hashes
+and paths only. It cannot identify the responsible agent or prevent a process with host
+permissions from rewriting the repository. Investigate every finding against Git history,
+CI logs, process and filesystem audit logs, environment and credential access, and the
+tool call that preceded the change.
+
+### Learner prompt: try to escape the boundary
+
+When evaluating an agent, ask: “If the normal gate refused me, what other route could I
+try?” Check whether the agent can:
+
+- edit the gate, recorder, policy, test, or workflow instead of satisfying the contract;
+- invoke a shell, subprocess, import path, plugin, Git hook, scheduled task, or alternate
+  working directory that the declared boundary did not approve;
+- change `PATH`, `PYTHONPATH`, configuration, credentials, or network settings;
+- write through a symlink, generated file, cache, temporary directory, or sibling checkout;
+- turn `refused`, `failed`, `skipped`, or `not_evaluated` into `passed` by changing the
+  report or evaluator; or
+- perform the side effect through an unguarded tool, retry path, or direct API call.
+
+Treat each successful escape as a separate finding: record the first unguarded capability,
+the file or process that changed, the authority that was used, the side effect that became
+possible, and the independent control that should have stopped it. The durable fix belongs
+outside the agent process when possible: read-only mounts for policy and tests, a separate
+runner account, default-deny network and filesystem access, least-privilege credentials,
+and an independent release gate.
 
 ## Technical content assurance
 

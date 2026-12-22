@@ -61,6 +61,22 @@ jobs:
       - name: Check repository security boundaries
         run: uv run python tools/check_repository_boundaries.py
 
+      - name: Report protected-boundary changes
+        if: always()
+        env:
+          TRUSTED_REVISION: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ -z "$TRUSTED_REVISION" ] || [ "$TRUSTED_REVISION" = "0000000000000000000000000000000000000000" ]; then
+            echo "Protected-boundary report skipped: no trusted revision was supplied." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          uv run python tools/tamper_evidence_report.py \
+            --trusted-revision "$TRUSTED_REVISION" \
+            --output /tmp/agent-reliability-tamper-evidence.md \
+            --markdown \
+            > /tmp/agent-reliability-tamper-evidence.log
+          cat /tmp/agent-reliability-tamper-evidence.md >> "$GITHUB_STEP_SUMMARY"
+
       - name: Audit Python dependencies
         run: uv run python tools/audit_dependencies.py
 

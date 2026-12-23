@@ -20,6 +20,21 @@ course checkout or live network cannot make the required gate unreliable.
 The [`ROLE_ALIGNMENT_GUIDE.md`](ROLE_ALIGNMENT_GUIDE.md) explains how the runnable
 artifacts map to technical education, developer experience, and enablement work.
 
+## 🔎 Search before authoring
+
+A **searchable authoring corpus** is a private or approved repository of
+previous lessons, labs, examples, rubrics, diagrams, source records, and
+trainer notes. Search the [Course Authoring
+Corpus](https://github.com/julie-elkins/course-authoring-corpus) if you have
+approved access, then search the approved organization repository before
+creating a new teaching lab or enablement asset.
+
+Reuse only cleared content. Record the source, owner, revision, license, and
+changes, and re-check technical accuracy, synthetic-data boundaries, learner
+fit, and accessibility. Never copy private learner records, unpublished exam
+content, credentials, private prompts, or confidential material into this
+public repository.
+
 ## What this project does
 
 The Agent Assurance Harness tests whether a tool-using AI agent has enough observable

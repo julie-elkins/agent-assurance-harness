@@ -12,7 +12,7 @@ license = { text = "MIT" }
 authors = [{ name = "Julie Elkins" }]
 dependencies = [
     # Exact pin keeps the local stdio protocol and output-schema behaviour reproducible.
-    "mcp==2.3.0",
+    "mcp==2.4.0",
     "pydantic>=2.11,<3",
 ]
 

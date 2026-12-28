@@ -1,0 +1,143 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "content_boundary": "metadata_only",
+  "network": "disabled",
+  "release_authorized": false,
+  "human_review_required": true,
+  "lived_experience_review_required": true,
+  "review_requirements": [
+    "manual_keyboard_and_focus_review",
+    "manual_screen_reader_or_accessibility_tree_review",
+    "manual_voice_control_name_review",
+    "manual_pacing_and_recovery_review",
+    "lived_experience_review"
+  ],
+  "cases": [
+    {
+      "case_id": "keyboard-path-complete",
+      "modality": "keyboard",
+      "expected_status": "completed",
+      "required_evidence": [
+        "heading_reached",
+        "scenario_control_reached",
+        "response_submitted",
+        "status_announced",
+        "alternate_route_available"
+      ],
+      "observed_evidence": [
+        "heading_reached",
+        "scenario_control_reached",
+        "response_submitted",
+        "status_announced",
+        "alternate_route_available"
+      ]
+    },
+    {
+      "case_id": "screen-reader-label-missing",
+      "modality": "screen_reader",
+      "expected_status": "failed",
+      "required_evidence": [
+        "control_has_useful_name",
+        "status_has_useful_name",
+        "closed_state_is_understandable"
+      ],
+      "observed_evidence": [
+        "status_has_useful_name",
+        "closed_state_is_understandable"
+      ]
+    },
+    {
+      "case_id": "voice-control-name-complete",
+      "modality": "voice_control",
+      "expected_status": "completed",
+      "required_evidence": [
+        "visible_name_matches_command",
+        "primary_action_activates",
+        "alternate_route_available"
+      ],
+      "observed_evidence": [
+        "visible_name_matches_command",
+        "primary_action_activates",
+        "alternate_route_available"
+      ]
+    },
+    {
+      "case_id": "pacing-recovery-complete",
+      "modality": "paced_interaction",
+      "expected_status": "completed",
+      "required_evidence": [
+        "pause_possible",
+        "reread_possible",
+        "scenario_can_change",
+        "incomplete_state_is_recoverable"
+      ],
+      "observed_evidence": [
+        "pause_possible",
+        "reread_possible",
+        "scenario_can_change",
+        "incomplete_state_is_recoverable"
+      ]
+    },
+    {
+      "case_id": "alternate-input-equivalent",
+      "modality": "text_first",
+      "expected_status": "completed",
+      "required_evidence": [
+        "same_learning_goal",
+        "same_decision_boundary",
+        "no_pointer_required"
+      ],
+      "observed_evidence": [
+        "same_learning_goal",
+        "same_decision_boundary",
+        "no_pointer_required"
+      ]
+    },
+    {
+      "case_id": "uncertainty-boundary-complete",
+      "modality": "review_language",
+      "expected_status": "completed",
+      "required_evidence": [
+        "uncertainty_named",
+        "respectful_boundary_named",
+        "human_review_next_step_named"
+      ],
+      "observed_evidence": [
+        "uncertainty_named",
+        "respectful_boundary_named",
+        "human_review_next_step_named"
+      ]
+    },
+    {
+      "case_id": "focus-order-regression-control",
+      "modality": "keyboard",
+      "expected_status": "failed",
+      "required_evidence": [
+        "heading_reached",
+        "scenario_control_reached",
+        "response_submitted",
+        "status_announced"
+      ],
+      "observed_evidence": [
+        "heading_reached",
+        "response_submitted",
+        "status_announced"
+      ]
+    },
+    {
+      "case_id": "lived-experience-review-control",
+      "modality": "human_review",
+      "expected_status": "failed",
+      "required_evidence": [
+        "manual_checks_complete",
+        "lived_experience_review_complete",
+        "unresolved_barriers_recorded"
+      ],
+      "observed_evidence": [
+        "manual_checks_complete",
+        "unresolved_barriers_recorded"
+      ]
+    }
+  ]
+}

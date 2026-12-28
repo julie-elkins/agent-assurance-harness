@@ -879,6 +879,34 @@ bounded evidence, contains the synthetic incident, and stages recovery for human
 review. It is offline and metadata-only; it does not establish live model quality,
 production observability, security approval, rollback capability, or business impact.
 
+## FDE production-failure lab
+
+The [FDE production-failure lab](examples/fde-production-failure-lab/README.md)
+is the next practice step for a forward-deployed engineer: twelve offline,
+synthetic failure modes covering retrieval, retries, idempotency, access control,
+state, latency, structured validation, and evaluation regression. Each case
+separates the naive failure from guarded recovery and names the evidence needed
+before a terminal decision.
+
+The separate
+[reviewer-quality fixture](examples/monitorability/reviewer-quality-cases.json)
+uses the existing monitorability workbench to practise finding reviewer error
+patterns without storing raw reviews or traces. It is separate so the original
+monitorability denominator remains comparable over time.
+
+Run that fixture with the existing workbench:
+
+```bash
+uv run python tools/monitorability_workbench.py \
+  --cases examples/monitorability/reviewer-quality-cases.json \
+  --manifest examples/run-manifest/manifest.json \
+  --current-revisions examples/run-manifest/current-revisions.json \
+  --decision-target reviewer-quality-v1 \
+  --output /tmp/reviewer-quality-report.json \
+  --safety-case-output /tmp/reviewer-quality-safety-case.json \
+  --negative-control-output /tmp/reviewer-quality-negative-control.json
+```
+
 For the organizational layer behind that recovery decision, read the
 [Advanced Production Operations lesson](docs/ADVANCED_PRODUCTION_OPERATIONS.md), then
 return to the [AI Incident Response Tabletop Lab](examples/ai-incident-response-lab/README.md)

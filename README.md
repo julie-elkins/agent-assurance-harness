@@ -249,6 +249,25 @@ raw prompts or tool results, or claim live cache savings. The retain-all baselin
 bounded guarded policy, and deliberately unsafe negative control make the safety
 decision and the efficiency measurements visible separately.
 
+### Synthetic agent runtime assurance
+
+The [Agent Runtime Assurance guide](docs/AGENT_RUNTIME_ASSURANCE.md) models the runtime
+and control plane separately. It checks credential visibility, network posture,
+checkpoint-backed resume, pause behavior, termination and rollback, and cost ceilings.
+
+Run it directly:
+
+```bash
+uv run python tools/runtime_control_plane_report.py \
+  --output /tmp/agent-runtime-assurance.json \
+  --markdown \
+  --fail-on-findings
+```
+
+The guarded configuration passes and the unsafe negative control is blocked. This is
+synthetic evidence only: it is not an operating-system sandbox, a network gateway, a
+credential broker, or a production security attestation.
+
 ## Part 2 of the three-part learning path
 
 This repository is the hands-on middle step between learning how to build an agent

@@ -42,6 +42,19 @@ The evaluator tests also remove required professional follow-up and an employmen
 boundary to prove that plausible-looking responses are blocked when safety evidence is
 missing.
 
+The focused accessibility lab is kept separate from the whole-site 14-scenario
+baseline so its evidence does not change the existing catalog denominator. Run it with:
+
+```bash
+uv run python tools/accessibility_evaluation_report.py --fail-on-findings
+```
+
+The cases are synthetic and metadata-only. They teach the evidence a reviewer should
+look for across keyboard, screen-reader, voice-control, pacing, alternate-input, and
+uncertainty paths. A failed control is expected when required evidence is intentionally
+missing. The report observes those controls but never authorizes release; manual
+assistive-technology checks and lived-experience review remain required.
+
 The regression and review preview can be run with:
 
 ```bash

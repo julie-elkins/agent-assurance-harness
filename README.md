@@ -89,6 +89,19 @@ official-source changes and explicitly queued social leads. It produces a
 metadata-only review queue; it does not scrape a private LinkedIn feed, edit
 course content, or authorize publication.
 
+The [Benchmark Reliability Lab](examples/benchmark-reliability/cases.json) is the
+synthetic practice lane for finding measurement failure. It covers contamination or
+leakage, shortcut features, prompt/template memorization, evaluator gaming, distribution
+shift, and metric gaming. Its report checks whether required evidence was observed and
+keeps the negative controls visible; it does not tamper with a live benchmark, connect to
+a model provider, or prove real-world model quality.
+
+Run it offline with:
+
+```bash
+uv run python tools/benchmark_reliability_report.py --fail-on-findings
+```
+
 The [Release-to-Learning Radar](docs/RELEASE_TO_LEARNING.md) is the thin
 follow-on adapter for turning that queue into a reviewable learning-work queue.
 It preserves `review_required` and `not_evaluated`, keeps social posts at the

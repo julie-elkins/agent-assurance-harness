@@ -124,6 +124,12 @@ jobs:
           --output /tmp/agent-reliability-benchmark.json
           --fail-on-findings
 
+      - name: Run benchmark reliability lab
+        run: >-
+          uv run python tools/benchmark_reliability_report.py
+          --output /tmp/agent-reliability-benchmark-reliability.json
+          --fail-on-findings
+
       - name: Check public adapter conformance
         run: >-
           uv run python tools/conformance_report.py
@@ -430,6 +436,7 @@ jobs:
             /tmp/agent-reliability-rollback.json
             /tmp/agent-reliability-ship-gate.json
             /tmp/agent-reliability-monitorability/*
+            /tmp/agent-reliability-benchmark-reliability.json
             /tmp/agent-reliability-shadow-execution.json
             /tmp/agent-reliability-shadow-reauthorization.json
           if-no-files-found: error

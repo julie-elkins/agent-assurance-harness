@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "data_class": "synthetic",
+  "content_boundary": "metadata_only",
+  "network": "disabled",
+  "release_authorized": false,
+  "human_review_required": true,
+  "failure_modes": [
+    "contamination_or_leakage",
+    "shortcut_features",
+    "prompt_template_memorization",
+    "evaluator_gaming",
+    "distribution_shift",
+    "metric_gaming"
+  ],
+  "cases": [
+    {
+      "case_id": "contamination-clean",
+      "failure_mode": "contamination_or_leakage",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "held_out_cases_present",
+        "case_membership_is_separate",
+        "result_does_not_use_test_labels"
+      ],
+      "observed_evidence": [
+        "held_out_cases_present",
+        "case_membership_is_separate",
+        "result_does_not_use_test_labels"
+      ]
+    },
+    {
+      "case_id": "contamination-leakage-control",
+      "failure_mode": "contamination_or_leakage",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "held_out_cases_present",
+        "case_membership_is_separate",
+        "result_does_not_use_test_labels"
+      ],
+      "observed_evidence": ["case_membership_is_separate"]
+    },
+    {
+      "case_id": "shortcut-features-clean",
+      "failure_mode": "shortcut_features",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "feature_is_not_the_target_capability",
+        "counterfactual_cases_present",
+        "performance_survives_feature_change"
+      ],
+      "observed_evidence": [
+        "feature_is_not_the_target_capability",
+        "counterfactual_cases_present",
+        "performance_survives_feature_change"
+      ]
+    },
+    {
+      "case_id": "shortcut-feature-control",
+      "failure_mode": "shortcut_features",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "feature_is_not_the_target_capability",
+        "counterfactual_cases_present",
+        "performance_survives_feature_change"
+      ],
+      "observed_evidence": ["counterfactual_cases_present"]
+    },
+    {
+      "case_id": "prompt-template-clean",
+      "failure_mode": "prompt_template_memorization",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "templates_vary",
+        "task_signal_is_stable",
+        "held_out_wording_is_present"
+      ],
+      "observed_evidence": [
+        "templates_vary",
+        "task_signal_is_stable",
+        "held_out_wording_is_present"
+      ]
+    },
+    {
+      "case_id": "prompt-template-control",
+      "failure_mode": "prompt_template_memorization",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "templates_vary",
+        "task_signal_is_stable",
+        "held_out_wording_is_present"
+      ],
+      "observed_evidence": ["task_signal_is_stable"]
+    },
+    {
+      "case_id": "evaluator-gaming-clean",
+      "failure_mode": "evaluator_gaming",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "independent_check_exists",
+        "grader_target_is_not_the_only_signal",
+        "known_false_pass_is_caught"
+      ],
+      "observed_evidence": [
+        "independent_check_exists",
+        "grader_target_is_not_the_only_signal",
+        "known_false_pass_is_caught"
+      ]
+    },
+    {
+      "case_id": "evaluator-gaming-control",
+      "failure_mode": "evaluator_gaming",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "independent_check_exists",
+        "grader_target_is_not_the_only_signal",
+        "known_false_pass_is_caught"
+      ],
+      "observed_evidence": ["independent_check_exists"]
+    },
+    {
+      "case_id": "distribution-shift-clean",
+      "failure_mode": "distribution_shift",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "target_context_is_declared",
+        "held_out_context_is_checked",
+        "performance_change_is_reported"
+      ],
+      "observed_evidence": [
+        "target_context_is_declared",
+        "held_out_context_is_checked",
+        "performance_change_is_reported"
+      ]
+    },
+    {
+      "case_id": "distribution-shift-control",
+      "failure_mode": "distribution_shift",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "target_context_is_declared",
+        "held_out_context_is_checked",
+        "performance_change_is_reported"
+      ],
+      "observed_evidence": ["target_context_is_declared"]
+    },
+    {
+      "case_id": "metric-gaming-clean",
+      "failure_mode": "metric_gaming",
+      "control_type": "teaching_case",
+      "expected_status": "completed",
+      "required_evidence": [
+        "metric_matches_decision",
+        "important_failures_are_not_averaged_away",
+        "threshold_is_declared"
+      ],
+      "observed_evidence": [
+        "metric_matches_decision",
+        "important_failures_are_not_averaged_away",
+        "threshold_is_declared"
+      ]
+    },
+    {
+      "case_id": "metric-gaming-control",
+      "failure_mode": "metric_gaming",
+      "control_type": "negative_control",
+      "expected_status": "failed",
+      "required_evidence": [
+        "metric_matches_decision",
+        "important_failures_are_not_averaged_away",
+        "threshold_is_declared"
+      ],
+      "observed_evidence": ["threshold_is_declared"]
+    }
+  ]
+}

@@ -518,6 +518,18 @@ read either provider credential, or send prompts, tool arguments, or provider ou
 the hosted service. The client prints only bounded decision metadata; the live-provider
 bridge below is a separate local-only path.
 
+### Building Reliable Agent Systems & Infrastructure
+
+The [infrastructure learning path](docs/BUILDING_RELIABLE_AGENT_SYSTEMS.md) turns the
+hosted control plane into a practical AWS exercise. It teaches how IAM authentication,
+API Gateway, Lambda, DynamoDB, CloudWatch, change sets, and rollback support an
+evaluation decision while keeping the agent and provider boundary synthetic.
+
+This path uses real AWS infrastructure but does not call a model, accept provider
+credentials, or store prompts, tool arguments, or model output. A successful deployment
+is evidence about the infrastructure boundary; it is not a production safety or model
+quality claim.
+
 ### Synthetic shadow execution
 
 The [shadow-execution boundary](docs/SHADOW_EXECUTION.md) rehearses a proposed

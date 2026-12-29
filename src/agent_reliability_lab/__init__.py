@@ -167,6 +167,12 @@ from .provider_receipt import (
 from .otlp import load_otlp_file, otlp_to_replay
 from .recorder import RecorderResult, TraceRecorder
 from .benchmark import SyntheticBenchmarkReport, run_synthetic_benchmark
+from .runtime_control_plane import (
+    RUNTIME_CONTROL_LANE_ID,
+    RUNTIME_CONTROL_VERSION,
+    RuntimeControlSuiteReport,
+    run_reference_runtime_control_suite,
+)
 from .conformance import (
     AdapterConformanceReport,
     CustomPackConformanceReport,

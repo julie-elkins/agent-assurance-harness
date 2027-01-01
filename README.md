@@ -219,6 +219,13 @@ before the public contract has earned it.
 
 ## Design reasoning and learning path
 
+For the shortest learner route, start with the public course's [AI Evaluation
+Engineer front door](https://github.com/julie-elkins/claude-evaluation-lab/blob/main/course/START_HERE.md).
+The course's [framework adapter conformance lab](https://github.com/julie-elkins/claude-evaluation-lab/tree/main/labs/10-framework-adapter-conformance)
+shows how provider- or framework-shaped records can map to this harness without
+changing the evidence contract. An adapter is a small connector; it is not a
+provider gateway and it must not weaken the metadata-only boundary.
+
 The [design decisions](DESIGN_DECISIONS.md) explain why the harness stays synthetic,
 metadata-only, negative-control-driven, and separate from provider cache mechanics.
 The [Agent Evaluation Checklist](AGENT_EVALUATION_CHECKLIST.md) applies those controls

@@ -102,6 +102,12 @@ Run it offline with:
 uv run python tools/benchmark_reliability_report.py --fail-on-findings
 ```
 
+The [Context and Runtime Assurance Lab](examples/context-runtime-assurance-lab/README.md)
+is the next practice step for long-running agents. It covers context assembly,
+memory scope and expiry, checkpoint and resume, delegated work, runtime identity,
+and declared stop conditions. It is synthetic and metadata-only; it does not
+implement or attest to a real microVM or operating-system sandbox.
+
 The [Release-to-Learning Radar](docs/RELEASE_TO_LEARNING.md) is the thin
 follow-on adapter for turning that queue into a reviewable learning-work queue.
 It preserves `review_required` and `not_evaluated`, keeps social posts at the
@@ -267,6 +273,13 @@ uv run python tools/runtime_control_plane_report.py \
 The guarded configuration passes and the unsafe negative control is blocked. This is
 synthetic evidence only: it is not an operating-system sandbox, a network gateway, a
 credential broker, or a production security attestation.
+
+### Context and runtime assurance
+
+Read the [Context, Memory, and Runtime Assurance guide](docs/CONTEXT_MEMORY_RUNTIME_ASSURANCE.md)
+and run the [Context and Runtime Assurance Lab](examples/context-runtime-assurance-lab/README.md).
+The guide treats memory, checkpoints, identity, delegation, and runtime isolation
+as separate boundaries because passing one does not prove the others.
 
 ## Part 2 of the three-part learning path
 

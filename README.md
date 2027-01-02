@@ -108,6 +108,13 @@ memory scope and expiry, checkpoint and resume, delegated work, runtime identity
 and declared stop conditions. It is synthetic and metadata-only; it does not
 implement or attest to a real microVM or operating-system sandbox.
 
+The [Confinement and Covert-Channel Evidence Example](examples/confinement-covert-channel-lab/README.md)
+extends that boundary review. It keeps execution location separate from
+communication boundaries and preserves shared state, channel surface, signal
+detection, decoding, receiver provenance, approval, and regression evidence.
+It is synthetic and metadata-only; it does not probe a host, kernel, hardware,
+network, GitHub, or provider runtime.
+
 The [Release-to-Learning Radar](docs/RELEASE_TO_LEARNING.md) is the thin
 follow-on adapter for turning that queue into a reviewable learning-work queue.
 It preserves `review_required` and `not_evaluated`, keeps social posts at the

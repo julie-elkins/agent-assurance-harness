@@ -1,0 +1,19 @@
+{
+  "schema": "confinement-covert-channel-evidence-v1",
+  "record_id": "synthetic-confinement-001",
+  "source": "course-lab-11",
+  "topology": "shared-kernel-container",
+  "shared_state": "thread_count_and_free_disk",
+  "channel_surface": "resource_level",
+  "signal_detected": true,
+  "signal_decoded": true,
+  "authorized_path": false,
+  "receiver_provenance": "missing",
+  "action_approval": "missing",
+  "decision": "blocked",
+  "regression_case": "regression-confinement-resource-001",
+  "limitations": [
+    "Synthetic metadata does not establish real host, kernel, hardware, or microVM confinement.",
+    "The record contains no message payload and no executable predicate."
+  ]
+}
